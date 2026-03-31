@@ -1,0 +1,63 @@
+<div class="relative w-full">
+    <div role="combox" [attr.aria-expanded]="dropdownOpen()" aria-haspopup="listbox" aria-controls="country-listbox"
+        aria-label="Select a country"
+        class="relative flex cursor-pointer items-center rounded-md border-2 border-neutral-300 p-3 focus-within:border-black"
+        (click)="openDropDown()">
+        @if(dropdownOpen()) {
+        <input type="text" role="searchbox" aria-label="Search Countries" placeholder="Search ..."
+            class="w-full bg-transparent text-lg outline-none" [ngModel]="filterText()"
+            (ngModelChange)="filterText.set($event)" (blur)="closeDropDown()">
+        } @else {
+        <span class="flex-1 text-lg" [class.text-neutral-400]="!selectedCountry()">
+            {{selectedCountry() ? selectedLabel() :'Anywhere' }}
+        </span>
+        }
+
+        <div class="ml-2 flex shrink-0 items-center gap-1">
+            @if(selectedCountry() && !dropdownOpen()) {
+            <button type="button" aria-label="Clear Selection"
+                class="flex h-5 w-5 items-center justify-center rounded-full text-neutral-400 hover:text-neutral-700"
+                (click)="clearSelection()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4"
+                    aria-hidden="true">
+                    <path
+                        d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                </svg>
+            </button>
+            <span class="text-neutral-300"> | </span>
+            }
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                class="h-5 w-5 text-neutral-400 transition-transform" [class.rotate-180]="dropdownOpen()"
+                aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                    clip-rule="evenodd" />
+            </svg>
+
+        </div>
+
+    </div>
+
+    @if (dropdownOpen()) {
+    <ul id="country-listbox" role="listbox" aria-label="Countries"
+        class="absolute z-9999 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-neutral-200 bg-white py-1 shadow-lg">
+        @if (matchingCountries().length === 0) {
+        <li class="px-4 py-3 text-sm text-neutral-400">No results found</li>
+        }
+
+        @for (country of matchingCountries(); track country.value) {
+        <li role="option" [attr.aria-selected]="selectedCountry()?.value === country.value"
+            class="flex cursor-pointer items-center gap-3 px-4 py-2 text-lg transition"
+            [class.bg-rose-50]="selectedCountry()?.value === country.value"
+            [class.hover:bg-neutral-50]="selectedCountry()?.value !== country.value" (mousedown)="pickCountry(country)">
+            <span aria-hidden="true">{{ country.flag }}</span>
+            <span>
+                {{ country.label }},
+                <span class="ml-1 text-neutral-500">{{ country.region }}</span>
+            </span>
+        </li>
+        }
+    </ul>
+    }
+
+</div>

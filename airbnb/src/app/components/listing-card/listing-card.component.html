@@ -1,0 +1,24 @@
+<div class="col-span-1 cursor-pointer group" (click)="navigateToListing()">
+    <div class="flex flex-col gap-2 w-full">
+
+
+        <div class=" aspect-square w-full relative overflow-hidden rounded-xl">
+            <img [src]="data().imageSrc" [alt]="data().title"
+                class="object-cover h-full w-full group-hover:scale-110 transition duration-300 " />
+        </div>
+
+        <div class="font-semibold text-lg">
+            {{location()?.region}}, {{location()?.label}}
+        </div>
+        <div class="font-light text-neutral-500">
+            {{data().category}}
+        </div>
+        <div class="flex items-center gap-1">
+            <div class="font-semibold"> $ {{data().price}} </div>
+            <div class="font-light"> night</div>
+
+        </div>
+    </div>
+</div>
+
+<div>hi</div>

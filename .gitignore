@@ -1,0 +1,9 @@
+airbnb/node_modules/
+airbnb/.angular/
+airbnb/dist/
+
+
+api/node_modules/
+api/.env
+api/.env.*
+api/dist/

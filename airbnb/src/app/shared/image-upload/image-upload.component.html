@@ -1,0 +1,27 @@
+<label [class.opacity-50]="isUploading()" [class.pointer-events-none]="isUploading()"
+    class="relative cursor-pointer hover:opacity-70 border-dashed border-2 p-20 border-neutral-300 flex flex-col justify-center items-center gap-4 text-neutral-600 ">
+    <input type="file" accept="image/*" class="sr-only" (change)="onFileSelected($event)" />
+    @if(isUploading()) {
+    <svg class="h-10 w-10 animate-spin text-neutral-400" xmlns="http://www.w3.org/2000/svg" fill="none"
+        viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+    </svg>
+    <span class="font-semibold text-lg">Uploading…</span>
+
+    } @else {
+    <ng-icon name="heroCamera" size="50" aria-hidden="true" />
+    <span class="font-semibold text-lg"> Click to Upload</span>
+    }
+
+    @if(imageSrc()) {
+    <div class="absolute inset-0 w-full h-full">
+        <img [ngSrc]="imageSrc()" alt="Uploaded photo" fill class="object-cover rounded" priority>
+    </div>
+    }
+
+
+
+
+
+</label>
